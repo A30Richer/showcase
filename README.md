@@ -22,3 +22,9 @@ All environment variables shown in documentation are sanitized placeholders.
 
 ## 🌐 Live Web Presentation
 Open `index.html` in any web browser or deploy directly to GitHub Pages.
+
+## Video style samples
+
+[Video Styles](https://a30richer.github.io/showcase/video-styles.html) compares the same Thai two-sentence horror story in 2D SVG, 3D Three.js, and Manga/Anime styles. Each sample includes its reference repository, a poster, and a 20-second 1080×1920 MP4. Videos load when played and pause other samples to avoid overlapping audio.
+
+The samples were adapted in our Under-bed Horror project using guidance from `deenukhan/story-animator`, `matinsizen/ai-3d-animator-skill`, and the `anime-production-skill` in `tobiasfong/webcomic-toolkit`.
