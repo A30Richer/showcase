@@ -1,0 +1,63 @@
+{
+  "title": "แม่ก็ได้ยินเหมือนกัน · VoxCPM2 แยกผู้เล่าและแม่",
+  "model": "openbmb/VoxCPM2",
+  "cast": {
+    "narrator": "ชายทุ้มจริงจัง",
+    "mother": "หญิงเสียงนุ่ม กระซิบหวาดกลัว"
+  },
+  "duration": 20,
+  "videos": [
+    {
+      "file": "ai-3d-animator.mp4",
+      "bytes": 10858808,
+      "sha256": "0b96624c8d202c60e4d9e594127bf4e6909fb8e8a3a00b5e04efed93743ff3b7",
+      "video_stream_unchanged": true,
+      "full_decode_ok": true,
+      "duration": 20.0,
+      "video_frames": 600,
+      "audio_codec": "aac"
+    },
+    {
+      "file": "anime-production.mp4",
+      "bytes": 9048360,
+      "sha256": "e8f077b79586f38af969b4bc24ea896049451f72b429285d08fa5060bf03a3af",
+      "video_stream_unchanged": true,
+      "full_decode_ok": true,
+      "duration": 20.0,
+      "video_frames": 600,
+      "audio_codec": "aac"
+    },
+    {
+      "file": "story-animator.mp4",
+      "bytes": 6002786,
+      "sha256": "cdaea5d87062e17833c071062ea2ec049a7d16acd7ed6819d00f64c129f3d924",
+      "video_stream_unchanged": true,
+      "full_decode_ok": true,
+      "duration": 20.0,
+      "video_frames": 600,
+      "audio_codec": "aac"
+    }
+  ],
+  "audio_files": [
+    {
+      "file": "soundtrack.mp3",
+      "bytes": 481581,
+      "sha256": "6e3fca3a2ca74446bd07770bedaa071e7a5a92a7057f3538c6b4bcce731b3fc3"
+    },
+    {
+      "file": "mother.mp3",
+      "bytes": 40365,
+      "sha256": "228a027abfabc61b81ab2503e2dcb3a90786b25ec7b33504fc9083e25fc352b2"
+    },
+    {
+      "file": "narrator.mp3",
+      "bytes": 49965,
+      "sha256": "48c40fdd77f07d143c0917340ff027ff785ea4e2845e28046429aaf1b5ebaffc"
+    },
+    {
+      "file": "soundtrack.wav",
+      "bytes": 5760102,
+      "sha256": "d861c6df5aea93f961c4c3d05ad3f858350b661dc7b43c6264f4bdf83c7cc690"
+    }
+  ]
+}

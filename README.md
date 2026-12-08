@@ -39,3 +39,10 @@ VoxCPM2 designs five fictional reference voices, shared across the cloning model
 Every player names its model and links to a leveled MP3 and unprocessed WAV. Model cards link to their sources and show license conditions: VoxCPM2 Apache-2.0; F5-TTS Thai CC-BY-4.0; Thonburian CC-BY-NC-SA-4.0; KhanomTan v1.0 CC-BY-NC-SA-3.0. Read each upstream model card before reuse. Historical model revisions and settings are not fully known.
 
 `assets/audio/thai-voice-lab/catalog.json` records checkpoint revisions, synthesis settings, file hashes, ASR transcripts and CER. CER measures differences in ASR text, not naturalness or emotion quality. RTF timings are from this run and exclude model loading/downloads; they are not universal speed rankings. The interface supports model/persona filters, browser-local favorites and one active player at a time.
+
+
+## VoxCPM2 two-voice video revision
+
+The Video Styles page now defaults to a new VoxCPM2 soundtrack: a deep male narrator and a separate fictional female mother voice for both the downstairs call and the whispered reveal, “แม่ก็ได้ยินเหมือนกัน”. The original Edge TTS videos remain linked for comparison. All three new videos use identical new soundtracks and preserve their original visual streams and subtitle intervals.
+
+VoxCPM2 synthesis, pitch-preserving timing adjustments, original procedural horror music/SFX mixing, AAC remux and full video decoding run on Colab. A second owned Colab runtime transcribes the timed speech clips to check the words. No pitch shift is used to turn the narrator into the mother. Separate narrator/mother audio previews and a complete soundtrack are available on the page.

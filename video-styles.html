@@ -26,6 +26,7 @@
       font-size: 1rem;
       line-height: 1.7;
     }
+    audio { width: 100%; }
     a { color: inherit; text-underline-offset: .25em; }
     a:hover { color: var(--gold); }
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
@@ -104,7 +105,18 @@
       <h1 id="page-title">แม่ก็ได้ยินเหมือนกัน</h1>
       <p class="intro">เรื่องสยองสองประโยคเรื่องเดียวกัน ทดลองเล่าด้วยภาพ 3 แบบ กดดูตัวอย่างเพื่อเลือกสไตล์ที่เหมาะกับงาน แล้วเปิด repo อ้างอิงของแต่ละแบบได้เลย</p>
       <div class="meta" aria-label="ข้อมูลวิดีโอ">
-        <span>20 วินาทีต่อคลิป</span><span>1080 × 1920</span><span>เสียงและซับไทย</span>
+        <span>20 วินาทีต่อคลิป</span><span>1080 × 1920</span><span>VoxCPM2 · ผู้เล่า + แม่ คนละเสียง</span><span>ซับไทย</span>
+      </div>
+    </section>
+
+    <section class="context" aria-label="เสียงพากย์ VoxCPM2 ใหม่">
+      <div><h2>ผู้เล่ากับแม่ · คนละเสียง</h2>
+        <p><strong>ผู้เล่า:</strong> ชายเสียงทุ้ม เล่าเรื่องจริงจัง<br><strong>แม่:</strong> ผู้หญิงเสียงนุ่ม กระซิบว่า “แม่ก็ได้ยินเหมือนกัน”</p>
+        <p>สังเคราะห์ใหม่ด้วย VoxCPM2 แยกเสียงตัวละครจริง จับเสียงลงจังหวะภาพและซับเดิม พร้อมเสียงบรรยากาศสยองขวัญ ทั้ง 3 สไตล์ใช้เสียงพากย์ชุดใหม่นี้</p>
+        <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/soundtrack.mp3">ฟังเสียงพากย์พร้อมบรรยากาศอย่างเดียว · MP3</a>
+      </div>
+      <div><p><strong>ลองฟังผู้เล่า</strong></p><audio controls preload="none" aria-label="ผู้เล่าชายจาก VoxCPM2"><source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/narrator.mp3" type="audio/mpeg"></audio>
+        <p><strong>ลองฟังแม่พูดประโยคเฉลย</strong></p><audio controls preload="none" aria-label="แม่กระซิบ แม่ก็ได้ยินเหมือนกัน จาก VoxCPM2"><source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/mother.mp3" type="audio/mpeg"></audio>
       </div>
     </section>
 
@@ -118,8 +130,8 @@
           <div class="sample-header"><span class="style-name">การ์ตูน 2D</span><span class="style-tag" lang="en">SVG Animation</span></div>
           <div class="screen">
             <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/story-animator.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์การ์ตูน 2D SVG">
-              <source src="assets/videos/under-bed-horror/story-animator.mp4" type="video/mp4">
-              เปิด <a href="assets/videos/under-bed-horror/story-animator.mp4">วิดีโอการ์ตูน 2D</a> เพื่อรับชม
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4">วิดีโอการ์ตูน 2D</a> เพื่อรับชม
             </video>
           </div>
           <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
@@ -127,7 +139,8 @@
             <h3 id="story-title" lang="en">story-animator</h3>
             <p>ตัวละครภาพแบน เส้นชัด เล่าเรื่องผ่านท่าทางและสีหน้า เหมาะกับเรื่องสั้นที่อยากให้ตามเรื่องและอ่านซับได้ง่าย</p>
             <a class="repo" href="https://github.com/deenukhan/story-animator" target="_blank" rel="noopener noreferrer">Repo: deenukhan/story-animator</a>
-            <a class="file-link" href="assets/videos/under-bed-horror/story-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 6.0 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 6.0 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/story-animator.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
           </div>
         </article>
 
@@ -135,8 +148,8 @@
           <div class="sample-header"><span class="style-name">การ์ตูน 3D</span><span class="style-tag" lang="en">Three.js</span></div>
           <div class="screen">
             <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/ai-3d-animator.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์การ์ตูน 3D Three.js">
-              <source src="assets/videos/under-bed-horror/ai-3d-animator.mp4" type="video/mp4">
-              เปิด <a href="assets/videos/under-bed-horror/ai-3d-animator.mp4">วิดีโอการ์ตูน 3D</a> เพื่อรับชม
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4">วิดีโอการ์ตูน 3D</a> เพื่อรับชม
             </video>
           </div>
           <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
@@ -144,7 +157,8 @@
             <h3 id="three-title" lang="en">ai-3d-animator-skill</h3>
             <p>ตัวละครและห้องมีมิติ ใช้แสง เงา และมุมกล้องสร้างบรรยากาศ เหมาะกับงานที่ต้องการความลึกของฉากและอารมณ์สยอง</p>
             <a class="repo" href="https://github.com/matinsizen/ai-3d-animator-skill" target="_blank" rel="noopener noreferrer">Repo: matinsizen/ai-3d-animator-skill</a>
-            <a class="file-link" href="assets/videos/under-bed-horror/ai-3d-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 10.9 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 10.9 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/ai-3d-animator.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
           </div>
         </article>
 
@@ -152,8 +166,8 @@
           <div class="sample-header"><span class="style-name">มังงะ / อนิเมะ</span><span class="style-tag" lang="en">Manga / Anime</span></div>
           <div class="screen">
             <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/anime-production.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์มังงะและอนิเมะ">
-              <source src="assets/videos/under-bed-horror/anime-production.mp4" type="video/mp4">
-              เปิด <a href="assets/videos/under-bed-horror/anime-production.mp4">วิดีโอมังงะและอนิเมะ</a> เพื่อรับชม
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4">วิดีโอมังงะและอนิเมะ</a> เพื่อรับชม
             </video>
           </div>
           <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
@@ -161,7 +175,8 @@
             <h3 id="anime-title" lang="en">anime-production-skill</h3>
             <p>ภาพลายเส้นแบบการ์ตูน ช่องภาพ และเส้นสปีด เน้นจังหวะตกใจ เหมาะกับเรื่องที่ต้องการอารมณ์แรงหรือภาพแบบมังงะ</p>
             <a class="repo" href="https://github.com/tobiasfong/webcomic-toolkit" target="_blank" rel="noopener noreferrer">Repo: tobiasfong/webcomic-toolkit</a>
-            <a class="file-link" href="assets/videos/under-bed-horror/anime-production.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 9.1 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 9.0 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/anime-production.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
           </div>
         </article>
       </div>
@@ -186,18 +201,19 @@
   <footer><div class="wrap"><span>A30 Showcase · Video Styles</span><a href="https://github.com/A30Richer/showcase">GitHub: A30Richer/showcase</a></div></footer>
 
   <script>
-    const players = Array.from(document.querySelectorAll('video'));
+    const players = Array.from(document.querySelectorAll('video, audio'));
     players.forEach(player => {
       const card = player.closest('.sample');
       player.addEventListener('play', () => {
         players.forEach(other => { if (other !== player) other.pause(); });
-        card.classList.add('is-playing');
+        if (card) card.classList.add('is-playing');
       });
       ['pause', 'ended'].forEach(event => {
-        player.addEventListener(event, () => card.classList.remove('is-playing'));
+        player.addEventListener(event, () => { if (card) card.classList.remove('is-playing'); });
       });
-      player.addEventListener('error', () => { card.querySelector('.media-error').hidden = false; });
-      player.querySelector('source').addEventListener('error', () => { card.querySelector('.media-error').hidden = false; });
+      const showError = () => { if (card) card.querySelector('.media-error').hidden = false; };
+      player.addEventListener('error', showError);
+      player.querySelector('source').addEventListener('error', showError);
     });
   </script>
 </body>

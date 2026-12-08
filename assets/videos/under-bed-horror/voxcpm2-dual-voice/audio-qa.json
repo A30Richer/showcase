@@ -1,0 +1,108 @@
+{
+  "title": "แม่ก็ได้ยินเหมือนกัน (Two-Sentence Horror #1)",
+  "slug": "under-bed-horror",
+  "language": "th",
+  "duration": 20.0,
+  "frames": 600,
+  "sample_rate": 48000,
+  "channels": 2,
+  "loudness": {
+    "input_i": "-16.44",
+    "input_tp": "-1.30",
+    "input_lra": "7.80",
+    "input_thresh": "-26.70",
+    "output_i": "-17.01",
+    "output_tp": "-2.47",
+    "output_lra": "5.70",
+    "output_thresh": "-27.27",
+    "normalization_type": "dynamic",
+    "target_offset": "1.01"
+  },
+  "cues": [
+    {
+      "time": 0.0,
+      "frame": 0,
+      "description": "Midnight bedroom horror drone"
+    },
+    {
+      "time": 4.1,
+      "frame": 123,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 4.75,
+      "frame": 142,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 5.4,
+      "frame": 162,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 6.05,
+      "frame": 182,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 6.7,
+      "frame": 201,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 7.35,
+      "frame": 220,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 8.0,
+      "frame": 240,
+      "description": "Wooden floor footstep"
+    },
+    {
+      "time": 6.9,
+      "frame": 207,
+      "description": "Tense heartbeat"
+    },
+    {
+      "time": 7.65,
+      "frame": 230,
+      "description": "Tense heartbeat"
+    },
+    {
+      "time": 8.35,
+      "frame": 250,
+      "description": "Tense heartbeat"
+    },
+    {
+      "time": 8.95,
+      "frame": 268,
+      "description": "Tense heartbeat"
+    },
+    {
+      "time": 9.3267,
+      "frame": 280,
+      "description": "Arm lunges from under bed"
+    },
+    {
+      "time": 9.3667,
+      "frame": 281,
+      "description": "Under-bed grab horror sting"
+    },
+    {
+      "time": 16.05,
+      "frame": 482,
+      "description": "Bedroom doorknob slowly turns and creaks"
+    },
+    {
+      "time": 17.6,
+      "frame": 528,
+      "description": "Final dread heartbeat"
+    },
+    {
+      "time": 18.7,
+      "frame": 561,
+      "description": "Heavy step outside bedroom door"
+    }
+  ]
+}
