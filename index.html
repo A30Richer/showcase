@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Showcase Portal · A30 Innovation Hub</title>
-  <meta name="description" content="ประตูสู่ศูนย์รวมโปรเจกต์ แบ่งหมวดหมู่ 📊 Chart, 📑 Present, และ 🎮 Playground">
+  <meta name="description" content="ศูนย์รวมโปรเจกต์ กราฟวิเคราะห์ รายงาน เครื่องมือ และตัวอย่างวิดีโอแต่ละสไตล์">
 
   <!-- Google Fonts & Lucide Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -455,7 +455,7 @@
       <i data-lucide="sparkles" style="width:14px;height:14px;"></i> Multi-Category Project Portal
     </div>
     <h1>ประตูสู่ศูนย์รวมนวัตกรรม & โปรเจกต์</h1>
-    <p>เลือกรับชมหมวดหมู่โปรเจกต์ที่สนใจ: กราฟวิเคราะห์การเงิน (Chart), งานนำเสนอและรายงาน (Present) หรือสนามทดลองโชว์เคส (Playground)</p>
+    <p>เลือกรับชมโปรเจกต์ที่สนใจ: กราฟวิเคราะห์ รายงาน สนามทดลอง เครื่องมือ และตัวอย่างวิดีโอแต่ละสไตล์</p>
   </section>
 
   <!-- Filter & Search Controls (1. Chart, 2. Present, 3. Playground) -->
@@ -466,6 +466,8 @@
       <button class="pill" data-category="present"><i data-lucide="presentation" style="width:16px;height:16px;"></i> 2. Present</button>
       <button class="pill" data-category="playground"><i data-lucide="gamepad-2" style="width:16px;height:16px;"></i> 3. Playground</button>
       <button class="pill" data-category="tool"><i data-lucide="wrench" style="width:16px;height:16px;"></i> 4. Tool</button>
+      <button class="pill" data-category="video"><i data-lucide="film" style="width:16px;height:16px;"></i> 5. Video</button>
+      <button class="pill" data-category="audio"><i data-lucide="audio-lines" style="width:16px;height:16px;"></i> 6. Audio</button>
     </div>
     <div class="search-box">
       <i data-lucide="search"></i>
@@ -496,6 +498,28 @@
       </a>
 
       <!-- ════════ หมวด 1: CHART ════════ -->
+
+      <a href="thai-voice-lab.html" class="portal-card" data-cat="audio" style="--card-accent:var(--accent-emerald);">
+        <div class="card-top"><div class="card-meta"><div class="card-icon" style="color:var(--accent-emerald);"><i data-lucide="audio-lines"></i></div><div class="card-num-badge">6. AUDIO · THAI VOICE LAB</div></div>
+          <h2 class="card-title">ฟังเสียงไทย · Open Model Comparison</h2><p class="card-desc">เปรียบเทียบ VoxCPM2, F5-TTS Thai, ThonburianTTS และ KhanomTan ด้วยบทแม่ใต้เตียง พร้อมเสียงที่เคยทดสอบและข้อมูลแต่ละโมเดล</p></div>
+        <div class="card-footer"><span class="card-subtext">เลือกโมเดล · เลือกบุคลิก · เก็บเสียงที่ชอบ</span><span class="card-btn" style="color:var(--accent-emerald);">ฟังเสียงตัวอย่าง</span></div>
+      </a>
+
+      <!-- Video style samples -->
+      <a href="video-styles.html" class="portal-card" data-cat="video" style="--card-accent: var(--accent-gold);">
+        <div class="card-top">
+          <div class="card-meta">
+            <div class="card-icon" style="color:var(--accent-gold);"><i data-lucide="film"></i></div>
+            <div class="card-num-badge">5. VIDEO · 3 STYLES</div>
+          </div>
+          <h2 class="card-title">แม่ก็ได้ยินเหมือนกัน · Video Styles</h2>
+          <p class="card-desc">ดูเรื่องเดียวกันในสไตล์ 2D SVG, 3D Three.js และ Manga/Anime พร้อม repo อ้างอิงของแต่ละแบบ VoxCPM2 แยกเสียงผู้เล่ากับแม่ · 20 วินาทีต่อคลิป</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-subtext">Two-Sentence Horror · 1080p</span>
+          <span class="card-btn" style="color:var(--accent-gold);">ดูตัวอย่างวิดีโอ</span>
+        </div>
+      </a>
       
       <!-- Card 1.0: XAU/USD Multi-Timeframe S&R Matrix -->
       <a href="xauusd_sr_matrix.html" class="portal-card" data-cat="chart" style="--card-accent: var(--accent-gold); border-color: rgba(251, 191, 36, 0.35); background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(12, 17, 30, 0.95));">

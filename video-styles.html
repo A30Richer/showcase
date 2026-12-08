@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ดูตัวอย่างแม่ก็ได้ยินเหมือนกัน เปรียบเทียบวิดีโอ 2D SVG, 3D Three.js และ Manga/Anime พร้อม repo อ้างอิงของแต่ละสไตล์">
+  <title>ตัวอย่างวิดีโอ · แม่ก็ได้ยินเหมือนกัน | A30 Showcase</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090e;
+      --surface: #10151f;
+      --line: #29313e;
+      --text: #f3f4f6;
+      --muted: #b0b9c7;
+      --gold: #f4bd62;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    audio { width: 100%; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--gold); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+    .skip-link { position: absolute; left: 1rem; top: -6rem; z-index: 2; padding: .7rem 1rem; background: var(--gold); color: #15100a; }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 84px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 1.125rem; font-weight: 750; text-decoration: none; letter-spacing: -.03em; }
+    .brand span { color: var(--gold); }
+    .back { color: var(--muted); font-size: .9375rem; }
+    .hero { padding: 4.25rem 0 2.8rem; }
+    .eyebrow { margin: 0 0 1rem; color: var(--gold); font-size: .875rem; font-weight: 700; letter-spacing: .16em; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 5.3vw, 4.4rem); font-weight: 760; line-height: 1.3; letter-spacing: -.045em; text-wrap: balance; }
+    .intro { max-width: 760px; margin: 1.1rem 0 0; font-size: 1.125rem; color: var(--muted); }
+    .meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .meta span { border: 1px solid var(--line); padding: .25rem .7rem; border-radius: 5px; color: var(--muted); font-size: .875rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1.1rem; }
+    h2 { font-size: 1.25rem; margin: 0; }
+    .section-head p { color: var(--muted); margin: 0; font-size: .9375rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+    .sample { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .sample.is-playing { border-color: var(--accent); }
+    .sample-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.1rem; }
+    .style-name { font-weight: 700; font-size: 1rem; }
+    .style-tag { color: var(--accent); font-size: .875rem; white-space: nowrap; }
+    .screen { background: #040509; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; background: #040509; }
+    .sample-body { padding: 1.25rem 1.1rem 1.4rem; }
+    h3 { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .sample-body p { margin: 0 0 1.1rem; color: var(--muted); }
+    .repo { display: block; width: fit-content; font-size: .875rem; overflow-wrap: anywhere; }
+    .file-link { display: inline-block; margin-top: .8rem; font-size: .875rem; color: var(--muted); }
+    .media-error { margin: 0; padding: .8rem 1.1rem; border-bottom: 1px solid var(--line); color: #ffd19f; }
+    .context { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; margin: 3rem 0 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+    .context h2, .context summary { font-size: 1.0625rem; font-weight: 700; }
+    .context p { color: var(--muted); margin: .75rem 0 0; }
+    summary { cursor: pointer; }
+    blockquote { margin: 1rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--gold); }
+    blockquote p { color: var(--text) !important; }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .875rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .gallery { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-inline: auto; gap: 2rem; }
+      .context { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+      .hero { padding-top: 2.8rem; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 2rem); }
+      .site-nav { min-height: 74px; }
+      .brand { font-size: 1rem; }
+      .back { font-size: .875rem; }
+      .hero { padding-top: 2.1rem; }
+      .intro { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#samples">ข้ามไปดูวิดีโอ</a>
+  <header class="wrap site-nav">
+    <a class="brand" href="index.html">A30 <span>Showcase</span></a>
+    <a class="back" href="thai-voice-lab.html">เปรียบเทียบเสียงไทย</a>
+    <a class="back" href="index.html">รวมโปรเจคทั้งหมด</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow" lang="en">ONE STORY / THREE STYLES</p>
+      <h1 id="page-title">แม่ก็ได้ยินเหมือนกัน</h1>
+      <p class="intro">เรื่องสยองสองประโยคเรื่องเดียวกัน ทดลองเล่าด้วยภาพ 3 แบบ กดดูตัวอย่างเพื่อเลือกสไตล์ที่เหมาะกับงาน แล้วเปิด repo อ้างอิงของแต่ละแบบได้เลย</p>
+      <div class="meta" aria-label="ข้อมูลวิดีโอ">
+        <span>20 วินาทีต่อคลิป</span><span>1080 × 1920</span><span>VoxCPM2 · ผู้เล่า + แม่ คนละเสียง</span><span>ซับไทย</span>
+      </div>
+    </section>
+
+    <section class="context" aria-label="เสียงพากย์ VoxCPM2 ใหม่">
+      <div><h2>ผู้เล่ากับแม่ · คนละเสียง</h2>
+        <p><strong>ผู้เล่า:</strong> ชายเสียงทุ้ม เล่าเรื่องจริงจัง<br><strong>แม่:</strong> ผู้หญิงเสียงนุ่ม กระซิบว่า “แม่ก็ได้ยินเหมือนกัน”</p>
+        <p>สังเคราะห์ใหม่ด้วย VoxCPM2 แยกเสียงตัวละครจริง จับเสียงลงจังหวะภาพและซับเดิม พร้อมเสียงบรรยากาศสยองขวัญ ทั้ง 3 สไตล์ใช้เสียงพากย์ชุดใหม่นี้</p>
+        <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/soundtrack.mp3">ฟังเสียงพากย์พร้อมบรรยากาศอย่างเดียว · MP3</a>
+      </div>
+      <div><p><strong>ลองฟังผู้เล่า</strong></p><audio controls preload="none" aria-label="ผู้เล่าชายจาก VoxCPM2"><source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/narrator.mp3" type="audio/mpeg"></audio>
+        <p><strong>ลองฟังแม่พูดประโยคเฉลย</strong></p><audio controls preload="none" aria-label="แม่กระซิบ แม่ก็ได้ยินเหมือนกัน จาก VoxCPM2"><source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/mother.mp3" type="audio/mpeg"></audio>
+      </div>
+    </section>
+
+    <section id="samples" aria-labelledby="samples-title">
+      <div class="section-head">
+        <h2 id="samples-title">เลือกดูแต่ละสไตล์</h2>
+        <p>กดเล่นเพื่อฟังเสียง · เล่นทีละคลิป</p>
+      </div>
+      <div class="gallery">
+        <article class="sample" style="--accent:#8fc5ff" aria-labelledby="story-title">
+          <div class="sample-header"><span class="style-name">การ์ตูน 2D</span><span class="style-tag" lang="en">SVG Animation</span></div>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/story-animator.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์การ์ตูน 2D SVG">
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4">วิดีโอการ์ตูน 2D</a> เพื่อรับชม
+            </video>
+          </div>
+          <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
+          <div class="sample-body">
+            <h3 id="story-title" lang="en">story-animator</h3>
+            <p>ตัวละครภาพแบน เส้นชัด เล่าเรื่องผ่านท่าทางและสีหน้า เหมาะกับเรื่องสั้นที่อยากให้ตามเรื่องและอ่านซับได้ง่าย</p>
+            <a class="repo" href="https://github.com/deenukhan/story-animator" target="_blank" rel="noopener noreferrer">Repo: deenukhan/story-animator</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/story-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 6.0 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/story-animator.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
+          </div>
+        </article>
+
+        <article class="sample" style="--accent:#f4bd62" aria-labelledby="three-title">
+          <div class="sample-header"><span class="style-name">การ์ตูน 3D</span><span class="style-tag" lang="en">Three.js</span></div>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/ai-3d-animator.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์การ์ตูน 3D Three.js">
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4">วิดีโอการ์ตูน 3D</a> เพื่อรับชม
+            </video>
+          </div>
+          <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
+          <div class="sample-body">
+            <h3 id="three-title" lang="en">ai-3d-animator-skill</h3>
+            <p>ตัวละครและห้องมีมิติ ใช้แสง เงา และมุมกล้องสร้างบรรยากาศ เหมาะกับงานที่ต้องการความลึกของฉากและอารมณ์สยอง</p>
+            <a class="repo" href="https://github.com/matinsizen/ai-3d-animator-skill" target="_blank" rel="noopener noreferrer">Repo: matinsizen/ai-3d-animator-skill</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/ai-3d-animator.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 10.9 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/ai-3d-animator.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
+          </div>
+        </article>
+
+        <article class="sample" style="--accent:#ff9ca5" aria-labelledby="anime-title">
+          <div class="sample-header"><span class="style-name">มังงะ / อนิเมะ</span><span class="style-tag" lang="en">Manga / Anime</span></div>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/videos/under-bed-horror/anime-production.jpg" aria-label="แม่ก็ได้ยินเหมือนกัน สไตล์มังงะและอนิเมะ">
+              <source src="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4" type="video/mp4">
+              เปิด <a href="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4">วิดีโอมังงะและอนิเมะ</a> เพื่อรับชม
+            </video>
+          </div>
+          <p class="media-error" hidden>โหลดวิดีโอไม่สำเร็จ ลองเปิดไฟล์โดยตรงจากลิงก์ด้านล่าง</p>
+          <div class="sample-body">
+            <h3 id="anime-title" lang="en">anime-production-skill</h3>
+            <p>ภาพลายเส้นแบบการ์ตูน ช่องภาพ และเส้นสปีด เน้นจังหวะตกใจ เหมาะกับเรื่องที่ต้องการอารมณ์แรงหรือภาพแบบมังงะ</p>
+            <a class="repo" href="https://github.com/tobiasfong/webcomic-toolkit" target="_blank" rel="noopener noreferrer">Repo: tobiasfong/webcomic-toolkit</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/voxcpm2-dual-voice/anime-production.mp4" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง · 9.0 MB</a>
+            <a class="file-link" href="assets/videos/under-bed-horror/anime-production.mp4" target="_blank" rel="noopener">เทียบเวอร์ชันเสียงเดิม · Edge TTS</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="context" aria-label="เรื่องและที่มาของตัวอย่าง">
+      <div>
+        <h2>ใช้ดูแนวภาพก่อนเลือกทำงาน</h2>
+        <p>ทั้งสามคลิปเป็นตัวอย่างที่เรานำแนวทางจากแต่ละ repo มาทดลองกับบทเดียวกันในโปรเจค Under-bed Horror ข้างการ์ดระบุ repo ที่ใช้เป็นแนวทางของสไตล์นั้น</p>
+        <p>ตัวอย่างชุดนี้ใช้เสียงพากย์ไทยชุดเดียวกัน เพื่อให้เปรียบเทียบภาพและวิธีเล่าเรื่องได้ง่าย</p>
+      </div>
+      <details>
+        <summary>อ่านเรื่อง “แม่ก็ได้ยินเหมือนกัน”</summary>
+        <blockquote>
+          <p>แม่ตะโกนเรียกให้ผมลงไปกินข้าวจากชั้นล่าง</p>
+          <p>แต่ก่อนที่ผมจะเปิดประตู แม่ที่ซ่อนอยู่ใต้เตียงก็คว้าแขนผมไว้แล้วกระซิบว่า “แม่ก็ได้ยินเหมือนกัน”</p>
+        </blockquote>
+      </details>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>A30 Showcase · Video Styles</span><a href="https://github.com/A30Richer/showcase">GitHub: A30Richer/showcase</a></div></footer>
+
+  <script>
+    const players = Array.from(document.querySelectorAll('video, audio'));
+    players.forEach(player => {
+      const card = player.closest('.sample');
+      player.addEventListener('play', () => {
+        players.forEach(other => { if (other !== player) other.pause(); });
+        if (card) card.classList.add('is-playing');
+      });
+      ['pause', 'ended'].forEach(event => {
+        player.addEventListener(event, () => { if (card) card.classList.remove('is-playing'); });
+      });
+      const showError = () => { if (card) card.querySelector('.media-error').hidden = false; };
+      player.addEventListener('error', showError);
+      player.querySelector('source').addEventListener('error', showError);
+    });
+  </script>
+</body>
+</html>
